@@ -1,0 +1,39 @@
+
+name: Build DAILY 2 VIP ODDS APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Extract app files
+        run: |
+          unzip daily2_vip_odds_starter.zip -d source
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Prepare Android project
+        run: |
+          cd source
+          flutter create . --platforms=android
+          flutter pub get
+
+      - name: Build APK
+        run: |
+          cd source
+          flutter build apk --release
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DAILY-2-VIP-ODDS-APK
+          path: source/build/app/outputs/flutter-apk/app-release.apk
+          
